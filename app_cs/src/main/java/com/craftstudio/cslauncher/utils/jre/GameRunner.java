@@ -346,7 +346,8 @@ public class GameRunner {
         javaArgList.add("-Dorg.lwjgl.system.SharedLibraryExtractPath="+lwjglExtractDir.getAbsolutePath());
 
         addAuthlibInjectorArgs(javaArgList, account);
-        addHostAgentArgs(javaArgList);`r`n        addE4mcAgentArgs(javaArgList);
+        addHostAgentArgs(javaArgList);
+        addE4mcAgentArgs(javaArgList);
 
         mergeMoJsonArgs(javaArgList, getMoJsonJvmArgs(versionId));
 
