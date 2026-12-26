@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Default control editor strings required by the shared UI resources. -->
+    <string name="global_load">Load</string>
+    <string name="global_save">Save</string>
+    <string name="global_default">Default</string>
+    <string name="global_save_and_exit">Save and exit</string>
+    <string name="customctrl_addbutton">Add button</string>
+    <string name="customctrl_addbutton_drawer">Add button drawer</string>
+    <string name="customctrl_addbutton_joystick">Add joystick</string>
+    <string name="customctrl_addbutton_command">Add command button</string>
+    <string name="customctrl_selectdefault">Select default controlmap</string>
+    <string name="customctrl_export">Export controlmap</string>
+    <string name="customctrl_editor_exit">Leave editor</string>
+    <string name="customctrl_editor_exit_title">Leaving?</string>
+    <string name="customctrl_editor_exit_msg">Are you sure you want to exit?</string>
+    <string name="control_forceclose">Force close</string>
+    <string name="control_viewout">Log output</string>
+    <string name="control_customkey">Send custom keycode</string>
+    <string name="quick_setting_title">Quick settings</string>
     <!-- App name part -->
     <string name="app_short_name">Masterix Plus</string>
     <!-- Branding: Masterix Launcher 1.7 by AbhayTheMaster -->
