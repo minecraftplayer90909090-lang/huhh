@@ -78,24 +78,24 @@ public final class HorizonCrashNotice {
                 headline = null;
                 if (panicNew) {
                     String text = head(panic);
-                    extras.append("==== CS Engine: last Rust panic (performance/last-rust-panic.txt) ====\n").append(text).append("\n\n");
+                    extras.append("==== Masterix Engine: last Rust panic (performance/last-rust-panic.txt) ====\n").append(text).append("\n\n");
                     headline = panicLine(text);
                 }
                 if (errorNew) {
                     String text = head(error);
-                    extras.append("==== CS Engine: start-up / event loop error (android-error.txt) ====\n").append(text).append("\n\n");
+                    extras.append("==== Masterix Engine: start-up / event loop error (android-error.txt) ====\n").append(text).append("\n\n");
                     if (headline == null) headline = firstLine(text);
                 }
                 File newestCrash = newestCrashReport(new File(home, "crash-reports"), seen);
                 if (newestCrash != null) {
-                    extras.append("==== CS Engine: ").append(newestCrash.getName()).append(" ====\n").append(head(newestCrash)).append("\n\n");
+                    extras.append("==== Masterix Engine: ").append(newestCrash.getName()).append(" ====\n").append(head(newestCrash)).append("\n\n");
                 }
                 File exit = new File(home, HorizonGameActivity.EXIT_FILE);
                 if (exit.isFile()) {
                     extras.append("==== ").append(HorizonGameActivity.EXIT_FILE).append(" ====\n").append(head(exit)).append("\n\n");
                 }
                 if (headline == null) headline = found != null ? found.headline() : app.getString(R.string.rust_crash_unknown);
-                report = GameExitPostmortem.writeReport(app, found, "CS Launcher Plus - CS Rust Edition post-mortem", extras.toString(), REPORT_FILE);
+                report = GameExitPostmortem.writeReport(app, found, "Masterix Plus - CS Rust Edition post-mortem", extras.toString(), REPORT_FILE);
             } catch (Throwable t) {
                 android.util.Log.w("HorizonCrashNotice", "post-mortem failed", t);
                 return;

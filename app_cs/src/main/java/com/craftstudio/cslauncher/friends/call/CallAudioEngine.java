@@ -286,7 +286,7 @@ public final class CallAudioEngine {
         out[2] = (byte) st.stepIndex;
         out[3] = (byte) (len & 0xFF);
         out[4] = (byte) ((len >> 8) & 0xFF);
-        out[5] = 0x43; // 'C' marker for 6-byte v2 header (matches CS Launcher X & Pro)
+        out[5] = 0x43; // 'C' marker for 6-byte v2 header (matches Masterix X & Pro)
         int pred = st.predictor;
         int idx = st.stepIndex;
         for (int i = 0; i < len; i++) {

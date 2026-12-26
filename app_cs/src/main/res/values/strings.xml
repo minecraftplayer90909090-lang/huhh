@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_short_name">Masterix Launcher</string>
+    <string name="app_short_name">Masterix Plus</string>
     <!-- Branding: Masterix Launcher 1.7 by AbhayTheMaster -->
-    <string name="brand_full_name">CS LAUNCHER PLUS 1.7</string>
-    <string name="brand_short_name">CS LAUNCHER PLUS</string>
-    <string name="brand_version">1.7</string>
+    <string name="brand_full_name">Masterix Plus</string>
+    <string name="brand_short_name">Masterix</string>
+    <string name="brand_version">v2.7</string>
     <string name="rec_menu_entry">Record (Clean)</string>
     <string name="rec_menu_stop">Stop Recording</string>
     <string name="global_chat_title">Global Chat</string>
@@ -29,7 +29,7 @@
     <string name="brand_tagline">Your Minecraft. Your way.</string>
     <!-- Home screen -->
     <string name="brand_tagline_home">PLAY BEYOND LIMITS</string>
-    <string name="brand_by_studio">BY AbhayTheMaster</string>
+    <string name="brand_by_studio">BY ABHAYTHEMASTER</string>
     <string name="home_nav_home">Home</string>
     <string name="home_nav_browser">Browser Resources</string>
     <string name="home_nav_manager">Manager</string>
@@ -171,7 +171,7 @@
     <string name="horizon_detail_files">%1$d / %2$d files</string>
     <string name="horizon_install_interrupted">The install was interrupted. Verified files are kept; tap Retry to continue.</string>
     <string name="hz_title">Masterix Engine profile</string>
-    <string name="hz_subtitle">Minecraft Java 26.3 · native engine, CS controls</string>
+    <string name="hz_subtitle">Minecraft Java 26.3 · native engine, Masterix controls</string>
     <string name="hz_name_hint">Masterix Engine 26.3</string>
     <string name="hz_version">GAME VERSION</string>
     <string name="hz_version_value">Minecraft Java 26.3 · Masterix Engine · Powered by AbhayTheMaster</string>
@@ -180,7 +180,7 @@
     <string name="hz_renderer_vulkan_compat">Vulkan (compatibility)</string>
     <string name="hz_renderer_opengl">OpenGL ES</string>
     <string name="hz_renderer_default">Engine default (Vulkan compatibility)</string>
-    <string name="hz_controls">CS CONTROLS</string>
+    <string name="hz_controls">MASTERIX CONTROLS</string>
     <string name="hz_controls_default">Launcher default layout</string>
     <string name="hz_scale">RESOLUTION SCALE</string>
     <string name="hz_scale_hint">Lower values render fewer pixels for more FPS; the UI stays sharp.</string>
@@ -245,8 +245,8 @@
     <string name="horizon_mouse_hint">Mouse on: in menus the finger moves the cursor like a touchpad, tap = click, two fingers = scroll. Mouse off: taps land where the finger is.</string>
     <string name="horizon_menu_report">Report problem (share engine log)</string>
     <string name="horizon_report_subject">Masterix Engine problem report</string>
-    <string name="horizon_friends_notice_title">CS Friends</string>
-    <string name="horizon_friends_channel">CS Friends (invites, chat)</string>
+    <string name="horizon_friends_notice_title">Masterix Friends</string>
+    <string name="horizon_friends_channel">Masterix Friends (invites, chat)</string>
 
     <!-- Notification Center -->
     <string name="notify_center_title">Notifications</string>

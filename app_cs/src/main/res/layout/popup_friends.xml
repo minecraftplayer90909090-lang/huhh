@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- In-game CS Friends popup over the game activity's content view -->
+<!-- In-game Masterix Friends popup over the game activity's content view -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/fpp_root"
     android:layout_width="match_parent"

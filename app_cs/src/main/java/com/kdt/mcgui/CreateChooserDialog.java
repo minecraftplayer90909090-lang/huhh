@@ -16,7 +16,7 @@ import com.craftstudio.cslauncher.utils.motion.CreatePopupMotion;
  * Small popup shown by "Create New Instance": pick what kind of profile to create.
  * <ul>
  *   <li>Normal: opens the {@link CreateInstanceDialog} form;</li>
- *   <li>CS Client: not available yet (badge + shake + toast);</li>
+ *   <li>Masterix Client: not available yet (badge + shake + toast);</li>
  *   <li>Modpack: opens the modpack browser, where a modpack is installed as a profile.</li>
  * </ul>
  * Every loader (OptiFine, BTA, Legacy Fabric too) lives in the Normal form, there is no extra page.

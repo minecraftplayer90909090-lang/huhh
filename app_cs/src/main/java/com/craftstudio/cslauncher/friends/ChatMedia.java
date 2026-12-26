@@ -311,7 +311,7 @@ public final class ChatMedia {
                         ContentValues v = new ContentValues();
                         v.put(MediaStore.Images.Media.DISPLAY_NAME, name);
                         v.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
-                        v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/CS Launcher");
+                        v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Masterix");
                         Uri item = app.getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
                         if (item == null) throw new IOException("insert failed");
                         try (OutputStream out = app.getContentResolver().openOutputStream(item)) {
@@ -319,7 +319,7 @@ public final class ChatMedia {
                             bmp.compress(Bitmap.CompressFormat.JPEG, 92, out);
                         }
                     } else {
-                        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "CS Launcher");
+                        File dir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Masterix");
                         if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("mkdirs");
                         try (OutputStream out = new FileOutputStream(new File(dir, name))) {
                             bmp.compress(Bitmap.CompressFormat.JPEG, 92, out);

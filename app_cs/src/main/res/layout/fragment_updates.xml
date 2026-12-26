@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Settings → Updates: the installed build, where new builds are announced (Discord), and what
-    is coming in CS Launcher Pro. No update check runs from here.
+    is coming in Masterix Pro. No update check runs from here.
 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -21,7 +21,7 @@
         android:paddingEnd="16dp"
         android:paddingBottom="20dp">
 
-        <!-- LEFT: upgrade to CS Launcher Pro, with the Discord call to action -->
+        <!-- LEFT: upgrade to Masterix Pro, with the Discord call to action -->
         <LinearLayout
             android:id="@+id/up_card_pro"
             android:layout_width="0dp"

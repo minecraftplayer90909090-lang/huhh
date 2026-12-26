@@ -103,8 +103,8 @@ jobs:
         if: env.CSPUB_KEYSTORE_PASSWORD != ''
         run: |
           gradle :app_cs:assembleFullPubRelease --console=plain
-          mv app_cs/build/outputs/apk/full/pubRelease/app_cs-full-pubRelease.apk out/CS-Launcher-Plus-release.apk
-          md5sum out/CS-Launcher-Plus-release.apk > out/CS-Launcher-Plus-release.md5
+          mv app_cs/build/outputs/apk/full/pubRelease/app_cs-full-pubRelease.apk out/Masterix-Plus-release.apk
+          md5sum out/Masterix-Plus-release.apk > out/Masterix-Plus-release.md5
 
       - name: Release notes
         run: |
@@ -149,6 +149,6 @@ jobs:
             out/app-debug-full.md5
             out/app-debug-noruntime.apk
             out/app-debug-noruntime.md5
-            out/CS-Launcher-Plus-release.apk
-            out/CS-Launcher-Plus-release.md5
+            out/Masterix-Plus-release.apk
+            out/Masterix-Plus-release.md5
           fail_on_unmatched_files: false

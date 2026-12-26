@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- "Join World": green action button of the CS Friends inbox -->
+<!-- "Join World": green action button of the Masterix Friends inbox -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android" android:exitFadeDuration="120">
     <item android:state_pressed="true">
         <shape android:shape="rectangle">

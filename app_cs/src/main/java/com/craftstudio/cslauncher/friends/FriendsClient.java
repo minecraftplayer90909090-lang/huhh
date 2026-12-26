@@ -580,8 +580,8 @@ public final class FriendsClient {
                 if (targetCode == null) targetCode = mKnownPlayers.get(query.toLowerCase(java.util.Locale.US));
                 if (targetCode == null) {
                     String err = FriendLinks.isNumericId(query)
-                            ? "No player found for Friend ID " + query + " yet. Ask them to open CS Launcher once."
-                            : "No player found for @" + query + " yet. Ask them to open CS Launcher once or share their link.";
+                            ? "No player found for Friend ID " + query + " yet. Ask them to open Masterix once."
+                            : "No player found for @" + query + " yet. Ask them to open Masterix once or share their link.";
                     if (cb != null) mMain.post(() -> cb.done(err));
                     return;
                 }

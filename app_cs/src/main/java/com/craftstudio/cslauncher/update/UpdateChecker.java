@@ -31,7 +31,7 @@ import java.util.regex.Pattern;
  * derives from the monotonically increasing run number.
  */
 public final class UpdateChecker {
-    public static final String REPO = "JoooaoooDVD/CSL2";
+    public static final String REPO = "minecraftplayer90909090-lang/huhh";
     private static final String API = "https://api.github.com/repos/" + REPO + "/releases?per_page=12";
     private static final Pattern UPDATE_LINE = Pattern.compile("cs-update:\\s*versionCode=(\\d+)\\s+versionName=(\\S+)");
     private static final Pattern APK_LINE = Pattern.compile("cs-apk:\\s*file=(.+?)\\s+sha256=([0-9a-fA-F]{64})\\s+size=(\\d+)");
@@ -131,7 +131,7 @@ public final class UpdateChecker {
             c.setConnectTimeout(10000);
             c.setReadTimeout(15000);
             c.setRequestProperty("Accept", "application/vnd.github+json");
-            c.setRequestProperty("User-Agent", "CSLauncherPlus-Updater");
+            c.setRequestProperty("User-Agent", "MasterixPlus-Updater");
             c.setRequestProperty("X-GitHub-Api-Version", "2022-11-28");
             int status = c.getResponseCode();
             if (status == 403 || status == 429) throw new IOException("GitHub rate limit reached, try again later");

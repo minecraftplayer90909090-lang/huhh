@@ -52,7 +52,7 @@
             android:ellipsize="end"
             android:textColor="@color/pe_text_secondary"
             android:textSize="12sp"
-            tools:text="A new build of CS Launcher Plus is ready." />
+            tools:text="A new build of Masterix Plus is ready." />
     </LinearLayout>
 
     <LinearLayout

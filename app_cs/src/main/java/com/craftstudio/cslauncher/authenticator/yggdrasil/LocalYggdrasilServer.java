@@ -287,7 +287,7 @@ public final class LocalYggdrasilServer {
     @NonNull
     private JsonObject metadata() {
         JsonObject meta = new JsonObject();
-        meta.addProperty("serverName", "CS Launcher Plus");
+        meta.addProperty("serverName", "Masterix Plus");
         meta.addProperty("implementationName", "CSLauncher-LocalYggdrasil");
         meta.addProperty("implementationVersion", "1.0");
         meta.addProperty("feature.non_email_login", true);
@@ -515,7 +515,7 @@ public final class LocalYggdrasilServer {
             conn.setUseCaches(false);
             conn.setRequestMethod("HEAD".equals(r.method) ? "GET" : r.method);
             conn.setRequestProperty("Accept", "application/json");
-            conn.setRequestProperty("User-Agent", "CS-Launcher-Plus");
+            conn.setRequestProperty("User-Agent", "Masterix-Plus");
             if ("POST".equals(r.method)) {
                 conn.setDoOutput(true);
                 conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
@@ -558,8 +558,8 @@ public final class LocalYggdrasilServer {
             String hash = path.substring("/textures/".length());
             byte[] png = mTextures.get(hash);
             if (png == null) return Response.error(404, "NotFound", "No such texture");
-            if (hash.equals(mSkinHash)) logOnce("skin", "[CS Skins] Game downloaded the skin texture successfully");
-            if (hash.equals(mCapeHash)) logOnce("cape", "[CS Skins] Game downloaded the cape texture successfully");
+            if (hash.equals(mSkinHash)) logOnce("skin", "[Masterix Skins] Game downloaded the skin texture successfully");
+            if (hash.equals(mCapeHash)) logOnce("cape", "[Masterix Skins] Game downloaded the cape texture successfully");
             Response response = new Response();
             response.type = "image/png";
             response.body = png;
@@ -582,10 +582,10 @@ public final class LocalYggdrasilServer {
                 // The real server must know about the join, or its online-mode servers refuse us
                 Response forwarded = forward(r, "sessionserver/session/minecraft/join");
                 if (forwarded != null) {
-                    logOnce("join-upstream", "[CS Skins] Join forwarded to the account's server (" + forwarded.code + ")");
+                    logOnce("join-upstream", "[Masterix Skins] Join forwarded to the account's server (" + forwarded.code + ")");
                     return forwarded;
                 }
-                logOnce("join-upstream-fail", "[CS Skins] The account's server did not answer the join, accepted locally");
+                logOnce("join-upstream-fail", "[Masterix Skins] The account's server did not answer the join, accepted locally");
             }
             return Response.noContent();
         }
@@ -595,12 +595,12 @@ public final class LocalYggdrasilServer {
                 // A guest with an account on the same server (e.g. another Ely.by player)
                 Response forwarded = forward(r, "sessionserver/session/minecraft/hasJoined");
                 if (forwarded != null && forwarded.code == 200) {
-                    logOnce("hasJoined-up-" + String.valueOf(username).toLowerCase(Locale.ROOT), "[CS Skins] " + username + " verified by the account's server");
+                    logOnce("hasJoined-up-" + String.valueOf(username).toLowerCase(Locale.ROOT), "[Masterix Skins] " + username + " verified by the account's server");
                     return forwarded;
                 }
             }
             if (isOurName(username)) {
-                logOnce("hasJoined", "[CS Skins] Server checked the player, sent the signed skin profile");
+                logOnce("hasJoined", "[Masterix Skins] Server checked the player, sent the signed skin profile");
                 return Response.json(profile(true, true));
             }
             // A guest joining the world we host (LAN worlds verify players; their launcher's
@@ -612,11 +612,11 @@ public final class LocalYggdrasilServer {
             com.craftstudio.cslauncher.friends.RemoteSkins.Skin remote = com.craftstudio.cslauncher.friends.RemoteSkins.lookupByName(username);
             if (remote != null) {
                 try {
-                    logOnce("hasJoined-" + username.toLowerCase(Locale.ROOT), "[CS Skins] " + username + " joined, sent their CS Launcher skin");
+                    logOnce("hasJoined-" + username.toLowerCase(Locale.ROOT), "[Masterix Skins] " + username + " joined, sent their Masterix skin");
                     return Response.json(remoteProfile(guestId, remote));
                 } catch (GeneralSecurityException ignored) {}
             }
-            logOnce("hasJoined-" + username.toLowerCase(Locale.ROOT), "[CS Skins] " + username + " joined (no shared skin, default)");
+            logOnce("hasJoined-" + username.toLowerCase(Locale.ROOT), "[Masterix Skins] " + username + " joined (no shared skin, default)");
             return Response.json(profile(guestId, username, null, false, null, true));
         }
         if (get && path.startsWith("/sessionserver/session/minecraft/profile/")) {
@@ -638,14 +638,14 @@ public final class LocalYggdrasilServer {
                         ? com.craftstudio.cslauncher.friends.RemoteSkins.lookupByUuid(uuid) : null;
                 if (remote != null) {
                     try {
-                        logOnce("profile-cs-" + uuid, "[CS Skins] Sent the CS Launcher skin of " + remote.name);
+                        logOnce("profile-cs-" + uuid, "[Masterix Skins] Sent the Masterix skin of " + remote.name);
                         return Response.json(remoteProfile(uuid, remote));
                     } catch (GeneralSecurityException ignored) {}
                 }
-                logOnce("profile-other", "[CS Skins] Game asked for another player's profile (" + uuid + "), not ours");
+                logOnce("profile-other", "[Masterix Skins] Game asked for another player's profile (" + uuid + "), not ours");
                 return Response.noContent();
             }
-            logOnce("profile", "[CS Skins] Game asked for the player profile, sent skin"
+            logOnce("profile", "[Masterix Skins] Game asked for the player profile, sent skin"
                     + (mSkinHash != null ? "" : " (default)") + (mCapeHash != null ? " + cape" : ""));
             return Response.json(profile(uuid.equals(mOfflineUuid) || uuid.equals(mUuid) ? uuid : mUuid, true, true));
         }
@@ -695,7 +695,7 @@ public final class LocalYggdrasilServer {
             return Response.json(root);
         }
 
-        logOnce("404 " + path, "[CS Skins] WARN unhandled request " + r.method + " " + path);
+        logOnce("404 " + path, "[Masterix Skins] WARN unhandled request " + r.method + " " + path);
         return Response.error(404, "NotFound", "Not supported by the local skin server");
     }
 

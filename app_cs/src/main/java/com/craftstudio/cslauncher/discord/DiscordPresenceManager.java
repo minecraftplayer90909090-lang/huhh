@@ -40,14 +40,14 @@ public final class DiscordPresenceManager {
     private static final String TAG = "DiscordPresence";
 
     public static final String APPLICATION_ID = "1563136590275153960";
-    public static final String APP_NAME = "CS Launcher Plus";
+    public static final String APP_NAME = "Masterix Plus";
     /** Settings key of the single on/off switch (Settings → Miscellaneous → Discord) */
     public static final String PREF_ENABLED = "discordRpc";
 
     public static final String ASSETS_BASE_URL = "https://raw.githubusercontent.com/minecraftplayer90909090-lang/cslauncher-assets/main/";
     public static final String LAUNCHER_ICON_URL = ASSETS_BASE_URL + "cs_launcher_logo.png";
-    public static final String DISCORD_INVITE_URL = "https://discord.gg/dmteYqZZyY";
-    public static final String YOUTUBE_URL = "https://youtube.com/@craft-studio-official";
+    public static final String DISCORD_INVITE_URL = "https://discord.gg/f9UNVkF4t";
+    public static final String YOUTUBE_URL = "https://youtube.com/@abhaythemaster";
     public static final String BUTTON_DISCORD = "Join our Discord";
     public static final String BUTTON_YOUTUBE = "YouTube channel";
 

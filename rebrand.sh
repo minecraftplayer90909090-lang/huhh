@@ -35,11 +35,16 @@ cat > "$TMP" <<SED
 /name="about_footer"/b
 s/CS Launcher Plus 1\.4/$NAME $VERSION_TEXT/g
 s/CS Launcher Plus/$NAME/g
+s/CSLauncherPlus/MasterixPlus/g
+s/CS-Launcher-Plus/Masterix-Plus/g
 s/CS LAUNCHER PLUS/$NAME_UP/g
 s/CS Launcher/$SHORT/g
 s/CS LAUNCHER/$SHORT_UP/g
 s/CS Friends/$SHORT Friends/g
 s/CS FRIENDS/$SHORT_UP FRIENDS/g
+s/CS Client/$SHORT Client/g
+s/CS Music/$SHORT Music/g
+s/CS MUSIC/$SHORT_UP MUSIC/g
 s/CS Engine/$SHORT Engine/g
 s/CS ENGINE/$SHORT_UP ENGINE/g
 s/CS Skins/$SHORT Skins/g
@@ -75,10 +80,13 @@ echo "[4/6] Java ke text literals (comments nahi chhute)..."
 cat > "$TMP" <<SED
 /^[[:space:]]*(\*|\/\/|\/\*)/!{
 s/CS Launcher Plus/$NAME/g
+s/CSLauncherPlus/MasterixPlus/g
 s/CS-Launcher-Plus/Masterix-Plus/g
 s/CS Launcher/$SHORT/g
 s/CS Engine/$SHORT Engine/g
 s/CS Friends/$SHORT Friends/g
+s/CS Client/$SHORT Client/g
+s/CS Music/$SHORT Music/g
 s/CS Skins/$SHORT Skins/g
 s/CS controls/$SHORT controls/g
 /new Credit\(/b
@@ -126,6 +134,22 @@ find app_cs/src/main/java app_cs/src/main/res -type f \( -name '*.java' -o -name
 
 # Apna build workflow wapas (dev ka build.yml overwrite na kare)
 [ -f scripts/masterix-build.yml ] && cp scripts/masterix-build.yml .github/workflows/build.yml
+if [ -f .github/workflows/build.yml ]; then
+  sed -i 's/CS-Launcher-Plus-release/Masterix-Plus-release/g' .github/workflows/build.yml
+fi
+
+# The launcher icon is maintained separately so upstream syncs can restore it here.
+LOGO_TMP=$(mktemp)
+if curl -fsSL "https://raw.githubusercontent.com/fryush35-cmd/masterix-assets/main/cs_launcher_logo.png" -o "$LOGO_TMP"; then
+  cp "$LOGO_TMP" app_cs/src/main/res/drawable/ic_cs_full.png
+  cp "$LOGO_TMP" app_cs/src/main/assets/cs_logo.png
+  cp "$LOGO_TMP" app_cs/src/main/ic_launcher-playstore.png
+  cp "$LOGO_TMP" app_cs/src/main/res/drawable-nodpi/csl_launcher_logo.png
+  cp "$LOGO_TMP" assets/readme/logo.png
+  rm -f app_cs/src/main/res/drawable/ic_cs_full.webp
+  sed -i 's#@mipmap/ic_launcher_round#@drawable/ic_cs_full#g; s#@mipmap/ic_launcher#@drawable/ic_cs_full#g' "$MANIFEST"
+fi
+rm -f "$LOGO_TMP"
 
 # Java: naye variants (CS friends / CS account / CS host / clipboard label)
 TMP2=$(mktemp)

@@ -421,7 +421,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
 
         mComposer.setVisibility(View.GONE);
         mReplyBar.setVisibility(View.GONE);
-        mTitle.setText(mTab == TAB_FRIENDS ? "CS Friends"
+        mTitle.setText(mTab == TAB_FRIENDS ? "Masterix Friends"
                 : mTab == TAB_REQUESTS ? "Requests & Invites"
                 : "World Host");
         mSubtitle.setText(mClient.lastError() == null
@@ -461,7 +461,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
             if (f.hosting()) hosting++;
             else if (f.online()) online++;
         }
-        if (list.isEmpty()) return "CS Launcher Plus 1.7  ·  Shared Friends Network";
+        if (list.isEmpty()) return "Masterix Plus 1.7  ·  Shared Friends Network";
         if (hosting > 0) return (online + hosting) + " online  ·  " + hosting + " hosting world";
         return online + " of " + list.size() + " online";
     }
@@ -478,7 +478,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
         LinearLayout titleRow = new LinearLayout(mCtx);
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
-        titleRow.addView(heading("CS Friends & Global Chat"));
+        titleRow.addView(heading("Masterix Friends & Global Chat"));
         titleRow.addView(miniBadge("PLUS", "#26262D", "#4A4A55", "#F3F5F9"));
         info.addView(titleRow);
         info.addView(dim("Play with friends, chat globally & share worlds"));
@@ -734,7 +734,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
             String status;
             if (f.hosting()) {
                 status = "Hosting" + (f.world == null || f.world.isEmpty() ? "" : " · " + f.world)
-                        + (isHorizon(f.engine) ? " · CS Engine" : " · Java");
+                        + (isHorizon(f.engine) ? " · Masterix Engine" : " · Java");
             } else if ("ingame".equals(f.status) || "playing".equals(f.status)) {
                 status = mCtx.getString(R.string.friends_in_game);
             } else {
@@ -802,7 +802,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
     private void renderGlobalChatTab() {
         mTitle.setText("Global Chat");
         mSubtitle.setText(mGlobalError == null
-                ? "Shared across CS Launcher  ·  Free PLUS tag active"
+                ? "Shared across Masterix  ·  Free PLUS tag active"
                 : "Global Chat offline: " + mGlobalError);
         mAttach.setVisibility(View.GONE);
         if (mGif != null) mGif.setVisibility(View.VISIBLE);
@@ -835,7 +835,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
             empty.addView(heading(mGlobalLoading ? "Loading messages…" : "No messages yet"));
             empty.addView(body(mGlobalError != null
                     ? "Could not reach Global Chat: " + mGlobalError
-                    : "Be the first to say hello with your CS Launcher Plus tag!"));
+                    : "Be the first to say hello with your Masterix Plus tag!"));
             mContent.addView(empty);
             if (!mGlobalLoading && mGlobalError == null) fetchGlobalMessages(true);
             return;
@@ -910,7 +910,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
     private void sendGlobalChat() {
         if (mGlobalSending) return;
         String token = CsAccount.token();
-        if (token == null) { toast("Sign in to CS Friends first"); return; }
+        if (token == null) { toast("Sign in to Masterix Friends first"); return; }
         String text = mInput.getText().toString().trim();
         if (text.isEmpty()) { Motion.shake(mInput); return; }
         Motion.bounce(mSend);
@@ -942,14 +942,14 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
     private void openGlobalGifPicker() {
         if (mTab != TAB_GLOBAL || mChatWith != null) return;
         String token = CsAccount.token();
-        if (token == null) { toast("Sign in to CS Friends first"); return; }
+        if (token == null) { toast("Sign in to Masterix Friends first"); return; }
         GifPickerDialog.show(mHost.activity(), gif -> sendGlobalGif(gif.gifUrl));
     }
 
     private void sendGlobalGif(@NonNull String gifUrl) {
         if (mGlobalSending) return;
         String token = CsAccount.token();
-        if (token == null) { toast("Sign in to CS Friends first"); return; }
+        if (token == null) { toast("Sign in to Masterix Friends first"); return; }
         mGlobalSending = true;
         if (mGif != null) mGif.setAlpha(0.5f);
         final Long replyId = mGlobalReplyTo == null ? null : mGlobalReplyTo.id;
@@ -992,7 +992,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
             LinearLayout text = vcol();
             text.addView(strong(v.from));
             String world = v.world == null || v.world.isEmpty() ? v.address : v.world + " · " + v.address;
-            text.addView(dim(world + (isHorizon(v.engine) ? " · CS Engine" : " · Java")));
+            text.addView(dim(world + (isHorizon(v.engine) ? " · Masterix Engine" : " · Java")));
             row.addView(text);
             if (mHost.inGame()) {
                 row.addView(smallButton(mCtx.getString(R.string.friends_decline), R.drawable.bg_vl_btn_danger, b -> mClient.declineInvite(v)));
@@ -1510,7 +1510,7 @@ public final class FriendsPanel implements FriendsClient.Listener, E4mcPublisher
             title.setMaxWidth(maxWidth - dp(20));
             box.addView(title);
             TextView sub = new TextView(mCtx);
-            String engine = isHorizon(m.inviteEngine) ? "CS Engine" : (m.inviteVersion == null || m.inviteVersion.isEmpty() ? "Java" : "Java " + m.inviteVersion);
+            String engine = isHorizon(m.inviteEngine) ? "Masterix Engine" : (m.inviteVersion == null || m.inviteVersion.isEmpty() ? "Java" : "Java " + m.inviteVersion);
             FriendsClient.Friend inviter = m.mine ? null : FriendsClient.get().snapshot().friend(m.from);
             boolean live = m.inviteLive(System.currentTimeMillis())
                     || (inviter != null && inviter.hosting() && m.inviteAddress != null && m.inviteAddress.equals(inviter.address));

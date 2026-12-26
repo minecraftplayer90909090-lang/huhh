@@ -275,7 +275,7 @@ public final class GameExitPostmortem {
 
     @NonNull
     private static File writeReport(@NonNull Context ctx, @NonNull Record r) throws Exception {
-        return writeReport(ctx, r, "CS Launcher Plus - game process post-mortem", null, REPORT_FILE);
+        return writeReport(ctx, r, "Masterix Plus - game process post-mortem", null, REPORT_FILE);
     }
 
     /**

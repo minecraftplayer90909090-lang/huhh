@@ -46,12 +46,12 @@
         android:allowNativeHeapPointerTagging="false"
         android:appCategory="game"
         android:hasFragileUserData="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_cs_full"
         android:isGame="true"
         android:label="@string/app_short_name"
         android:process=":launcher"
         android:resizeableActivity="true"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ic_cs_full"
         android:theme="@style/AppTheme"
         android:networkSecurityConfig="@xml/netconfig"
         android:enableOnBackInvokedCallback="false"
@@ -241,8 +241,8 @@
         <package android:name="git.mojo.angle"/>
         <package android:name="git.mojo.zink"/>
         <package android:name="git.mojo.mesa"/>
-        <package android:name="com.craftstudio.cslauncher"/>
-        <package android:name="com.craftstudio.cslauncher.debug"/>
-        <package android:name="com.craftstudio.cslauncher.pub"/>
+        <package android:name="com.abhaythemaster.masterixplus"/>
+        <package android:name="com.abhaythemaster.masterixplus.debug"/>
+        <package android:name="com.abhaythemaster.masterixplus.pub"/>
     </queries>
 </manifest>

@@ -188,7 +188,7 @@ public final class CallManager {
     public void startCall(@NonNull FriendsClient.Friend friend) {
         String myId = CsAccount.id();
         if (myId == null || myId.isEmpty()) {
-            toast("Sign in to CS Friends first");
+            toast("Sign in to Masterix Friends first");
             return;
         }
         if (mState != State.IDLE) {

@@ -83,14 +83,14 @@ public final class LocalSkinBridge {
         }
         if (account.authType != AuthType.LOCAL) return;
         if (!LauncherPreferences.PREF_LOCAL_SKINS) {
-            gameLog("[CS Skins] Launcher skins for local accounts are turned off in Settings, using the default skin");
+            gameLog("[Masterix Skins] Launcher skins for local accounts are turned off in Settings, using the default skin");
             return;
         }
         try {
             SkinLibrary.Entry skin = LocalSkinStore.selectedSkin(account);
             LocalSkinStore.Cape cape = LocalSkinStore.selectedCape(account);
             if (skin == null && cape == null) {
-                gameLog("[CS Skins] No skin or cape picked for " + account.username
+                gameLog("[Masterix Skins] No skin or cape picked for " + account.username
                         + ", using the default skin (pick one in the launcher: account, edit skin)");
                 // The server still runs: friends need it to join a hosted world (see below)
             }
@@ -98,8 +98,8 @@ public final class LocalSkinBridge {
             byte[] skinPng = skin == null ? null : cleanSkin(SkinLibrary.readBytes(skin));
             byte[] capePng = cape == null ? null : cleanCape(LocalSkinStore.readBytes(LocalSkinStore.capeFile(cape)));
             // CS Friends: share this skin with other CS Launcher players (needs a CS account)
-            if (skin != null && skinPng == null) gameLog("[CS Skins] ERROR the skin \"" + skin.name + "\" is not a valid 64x64 or 64x32 PNG, skipped");
-            if (cape != null && capePng == null) gameLog("[CS Skins] ERROR the cape \"" + cape.name + "\" is not a valid cape PNG, skipped");
+            if (skin != null && skinPng == null) gameLog("[Masterix Skins] ERROR the skin \"" + skin.name + "\" is not a valid 64x64 or 64x32 PNG, skipped");
+            if (cape != null && capePng == null) gameLog("[Masterix Skins] ERROR the cape \"" + cape.name + "\" is not a valid cape PNG, skipped");
 
             if (account.profileId == null || NIL_UUID.equals(account.profileId)) {
                 // In memory only (the game process never saves the account)
@@ -114,13 +114,13 @@ public final class LocalSkinBridge {
             LocalYggdrasilServer.setEventLog(LocalSkinBridge::gameLog);
             sServer = LocalYggdrasilServer.start(new File(Tools.DIR_DATA, "yggdrasil"), account.username,
                     account.profileId, skinPng, skinPng != null && skin != null && skin.slim, capePng);
-            gameLog("[CS Skins] Skin server ready on port " + sServer.getPort() + " for " + account.username
+            gameLog("[Masterix Skins] Skin server ready on port " + sServer.getPort() + " for " + account.username
                     + " (" + account.profileId + ")"
                     + " | skin: " + (skinPng == null || skin == null ? "default" : "\"" + skin.name + "\" " + (skin.slim ? "slim" : "classic"))
                     + " | cape: " + (capePng == null || cape == null ? "none" : "\"" + cape.name + "\""));
         } catch (Throwable t) {
             Log.w(TAG, "Local skin server not started, the default skin will be used", t);
-            gameLog("[CS Skins] ERROR skin server failed to start, using the default skin: " + t);
+            gameLog("[Masterix Skins] ERROR skin server failed to start, using the default skin: " + t);
             sServer = null;
         }
     }
@@ -137,12 +137,12 @@ public final class LocalSkinBridge {
             if (cape == null) return;
             byte[] capePng = cleanCape(LocalSkinStore.readBytes(LocalSkinStore.capeFile(cape)));
             if (capePng == null) {
-                gameLog("[CS Skins] ERROR the cape \"" + cape.name + "\" is not a valid cape PNG, skipped");
+                gameLog("[Masterix Skins] ERROR the cape \"" + cape.name + "\" is not a valid cape PNG, skipped");
                 return;
             }
             String root = upstreamApiRoot(account);
             if (root == null) {
-                gameLog("[CS Skins] ERROR the account's server did not answer, the cape can't be added this time");
+                gameLog("[Masterix Skins] ERROR the account's server did not answer, the cape can't be added this time");
                 return;
             }
             UpstreamSkin upstream = fetchUpstreamSkin(account);
@@ -152,13 +152,13 @@ public final class LocalSkinBridge {
             LocalYggdrasilServer.setEventLog(LocalSkinBridge::gameLog);
             sServer = LocalYggdrasilServer.start(new File(Tools.DIR_DATA, "yggdrasil"), account.username,
                     account.profileId, skinPng, slim, capePng, root);
-            gameLog("[CS Skins] Skin server ready on port " + sServer.getPort() + " for " + account.username
+            gameLog("[Masterix Skins] Skin server ready on port " + sServer.getPort() + " for " + account.username
                     + " (" + account.profileId + ") in front of " + root
                     + " | skin: " + (skinPng == null ? "server default" : "from the server, " + (slim ? "slim" : "classic"))
                     + " | cape: \"" + cape.name + "\"");
         } catch (Throwable t) {
             Log.w(TAG, "Skin proxy not started, the account's server is used directly", t);
-            gameLog("[CS Skins] ERROR skin server failed to start, the cape is skipped this time: " + t);
+            gameLog("[Masterix Skins] ERROR skin server failed to start, the cape is skipped this time: " + t);
             sServer = null;
         }
     }
@@ -170,7 +170,7 @@ public final class LocalSkinBridge {
         File injector = new File(Tools.DIR_DATA, "authlib-injector/authlib-injector.jar");
         if (!injector.isFile()) {
             Log.w(TAG, "authlib-injector.jar is missing, skipping the local skin");
-            gameLog("[CS Skins] ERROR authlib-injector.jar is missing, the skin can't be shown (reinstall the launcher)");
+            gameLog("[Masterix Skins] ERROR authlib-injector.jar is missing, the skin can't be shown (reinstall the launcher)");
             server.stop();
             sServer = null;
             return false;
@@ -180,7 +180,7 @@ public final class LocalSkinBridge {
         // Keep the plain window title (no "- CS Launcher Plus" suffix)
         javaArgs.add("-Dauthlibinjector.noShowServerName");
         String version = AuthlibInjectorUpdater.installedVersionName();
-        gameLog("[CS Skins] authlib-injector " + (version == null ? "" : version + " ") + "enabled successfully");
+        gameLog("[Masterix Skins] authlib-injector " + (version == null ? "" : version + " ") + "enabled successfully");
         return true;
     }
 

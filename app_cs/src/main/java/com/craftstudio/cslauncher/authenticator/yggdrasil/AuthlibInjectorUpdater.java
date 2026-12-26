@@ -153,7 +153,7 @@ public final class AuthlibInjectorUpdater {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setConnectTimeout(8000);
         connection.setReadTimeout(15000);
-        connection.setRequestProperty("User-Agent", "CSLauncherPlus");
+        connection.setRequestProperty("User-Agent", "MasterixPlus");
         if (connection.getResponseCode() != 200) {
             connection.disconnect();
             throw new IOException("HTTP " + connection.getResponseCode() + " for " + url);

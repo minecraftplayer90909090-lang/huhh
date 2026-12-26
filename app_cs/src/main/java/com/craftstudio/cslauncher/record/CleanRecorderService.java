@@ -788,7 +788,7 @@ public class CleanRecorderService extends Service {
                 ContentValues cv = new ContentValues();
                 cv.put(MediaStore.Video.Media.DISPLAY_NAME, displayName);
                 cv.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
-                cv.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/CS Launcher Plus");
+                cv.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Masterix Plus");
                 cv.put(MediaStore.Video.Media.IS_PENDING, 1);
                 Uri uri = cr.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv);
                 if (uri != null) {
@@ -805,7 +805,7 @@ public class CleanRecorderService extends Service {
                     done.put(MediaStore.Video.Media.IS_PENDING, 0);
                     cr.update(uri, done, null, null);
                     deleteQuiet(partFile);
-                    return "Movies/CS Launcher Plus/" + displayName;
+                    return "Movies/Masterix Plus/" + displayName;
                 }
             } catch (Throwable t) {
                 Log.w(TAG, "MediaStore publish failed, keeping app Movies copy", t);

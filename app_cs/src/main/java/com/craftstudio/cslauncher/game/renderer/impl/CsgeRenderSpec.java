@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.Map;
 
 /**
- * Craft Studio Graphics Engine (CSGE): the Craft Studio Development Group build of
+ * Masterix Graphics Engine (MXGE): the AbhayTheMaster build of
  * MobileGlues 2.0.0, shipped as {@code libcsge.so} (SONAME {@code libmobileglues.so}) so it
  * can live next to the stock MobileGlues AAR library without replacing it. Loaded by absolute
  * path; the engine finds itself again through its SONAME.

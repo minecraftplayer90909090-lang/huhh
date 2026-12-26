@@ -122,7 +122,7 @@ public final class OptlApi {
             c.setConnectTimeout(12000);
             c.setReadTimeout(15000);
             c.setRequestProperty("Accept", "application/json");
-            c.setRequestProperty("User-Agent", "CS-Launcher-Plus");
+            c.setRequestProperty("User-Agent", "Masterix-Plus");
             int code = c.getResponseCode();
             if (code >= 400) throw new IOException("OPTL replied " + code);
             try (InputStream in = c.getInputStream()) {

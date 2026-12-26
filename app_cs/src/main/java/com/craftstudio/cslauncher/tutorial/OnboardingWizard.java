@@ -686,7 +686,7 @@ public final class OnboardingWizard {
         body.addView(makeIconActionCard(activity,
                 R.drawable.ic_pe_person, true,
                 "Local / Offline Account",
-                "Instant username sign-in with CS Launcher skins & capes",
+                "Instant username sign-in with Masterix skins & capes",
                 "INSTANT",
                 () -> {
                     dismissImmediate();

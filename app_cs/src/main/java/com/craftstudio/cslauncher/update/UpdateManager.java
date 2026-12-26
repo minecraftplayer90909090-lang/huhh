@@ -52,7 +52,7 @@ public final class UpdateManager {
     @NonNull
     public static String expectedApkName() {
         if ("debug".equals(BuildConfig.BUILD_TYPE)) return "app-debug-" + BuildConfig.FLAVOR + ".apk";
-        return "CS Launcher Plus-release.apk";
+        return "Masterix-Plus-release.apk";
     }
 
     public static boolean stableOnly(Context c) {

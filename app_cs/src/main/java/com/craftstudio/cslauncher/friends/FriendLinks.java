@@ -98,7 +98,7 @@ public final class FriendLinks {
         String num = numericId(rawCode);
         if (num.isEmpty()) num = rawCode.trim();
         String who = (displayName != null && !displayName.trim().isEmpty()) ? " (" + displayName.trim() + ")" : "";
-        return "Add me on CS Launcher Plus" + who + " · ID: " + num + "\n" + friendLink(num);
+        return "Add me on Masterix Plus" + who + " · ID: " + num + "\n" + friendLink(num);
     }
 
     @NonNull

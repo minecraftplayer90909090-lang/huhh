@@ -69,8 +69,8 @@ public class AboutFragment extends Fragment {
 
     /** Everything inside CS Engine (CS Rust Edition), credited one by one as its MIT / permissive licenses ask */
     private static final Credit[] ENGINE = {
-            new Credit("Horizon", "The Rust engine for Minecraft: Java Edition that CS Engine derives from. By Ludovic Marie and the Horizon contributors.", "MIT", "https://github.com/horizon-rust/horizon"),
-            new Credit("Horizon Android", "The Android port of Horizon by Vasysik and contributors; CS Engine's direct upstream.", "MIT", "https://github.com/Vasysik/horizon-android"),
+            new Credit("Horizon", "The Rust engine for Minecraft: Java Edition that Masterix Engine derives from. By Ludovic Marie and the Horizon contributors.", "MIT", "https://github.com/horizon-rust/horizon"),
+            new Credit("Horizon Android", "The Android port of Horizon by Vasysik and contributors; Masterix Engine's direct upstream.", "MIT", "https://github.com/Vasysik/horizon-android"),
             new Credit("CS Rust Edition", "Craft Studio's fork: cs-host mode, branding, friends, voice, e4mc hosting and Android fixes. Source, NOTICE and policies published.", "MIT", "https://github.com/craftstudioteam/cs-rust-edition-"),
             new Credit("wgpu / wgpu-hal", "Cross-platform GPU API from the gfx-rs developers; Vulkan rendering on Android.", "MIT / Apache-2.0", "https://github.com/gfx-rs/wgpu"),
             new Credit("winit", "Window and input handling from rust-windowing.", "Apache-2.0", "https://github.com/rust-windowing/winit"),

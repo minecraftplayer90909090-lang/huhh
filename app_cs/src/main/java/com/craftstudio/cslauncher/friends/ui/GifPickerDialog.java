@@ -225,7 +225,7 @@ public final class GifPickerDialog {
             c.setConnectTimeout(9000);
             c.setReadTimeout(12000);
             c.setInstanceFollowRedirects(true);
-            c.setRequestProperty("User-Agent", "Mozilla/5.0 CSLauncherPlus/1.7");
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 MasterixPlus/2.7");
             int code = c.getResponseCode();
             if (code < 200 || code >= 300) return null;
             try (InputStream in = c.getInputStream();
@@ -273,7 +273,7 @@ public final class GifPickerDialog {
             c.setReadTimeout(12000);
             c.setInstanceFollowRedirects(true);
             c.setRequestProperty("Accept-Language", "en-US,en;q=0.9");
-            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 CSLauncherPlus/1.7");
+            c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 MasterixPlus/2.7");
             int code = c.getResponseCode();
             if (code >= 200 && code < 300) {
                 try (InputStream in = c.getInputStream();

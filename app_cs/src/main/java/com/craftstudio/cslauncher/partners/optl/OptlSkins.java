@@ -44,7 +44,7 @@ import java.util.concurrent.Executors;
  */
 public final class OptlSkins {
     private static final String TAG = "OptlSkins";
-    private static final String USER_AGENT = "CS-Launcher-Plus/1.6 (+https://official.craftstudios.site; contact@craftstudios.site)";
+    private static final String USER_AGENT = "Masterix-Plus/1.6 (+https://official.craftstudios.site; contact@craftstudios.site)";
     private static final long DISK_TTL = 24 * 60 * 60 * 1000L;
     private static final ExecutorService IO = Executors.newFixedThreadPool(3, r -> {
         Thread t = new Thread(r, "optl-skins");

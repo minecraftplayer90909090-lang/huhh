@@ -241,7 +241,7 @@ public final class GlobalChatDialog {
                     List<GlobalChatApi.Message> msgs = GlobalChatApi.list(50, CsAccount.token());
                     main.post(() -> {
                         if (!alive[0]) return;
-                        status.setText("Shared across CS Launcher  ·  Tap any player to reply or add friend");
+                        status.setText("Shared across Masterix  ·  Tap any player to reply or add friend");
                         boolean animateNew = lastCount[0] >= 0 && msgs.size() > lastCount[0];
                         int prevCount = lastCount[0];
                         lastCount[0] = msgs.size();
@@ -285,7 +285,7 @@ public final class GlobalChatDialog {
         Runnable sendText = () -> {
             if (sending[0]) return;
             String token = CsAccount.token();
-            if (token == null) { Toast.makeText(activity, "Sign in to CS Friends first", Toast.LENGTH_SHORT).show(); return; }
+            if (token == null) { Toast.makeText(activity, "Sign in to Masterix Friends first", Toast.LENGTH_SHORT).show(); return; }
             String text = input.getText().toString().trim();
             if (text.isEmpty()) { Motion.shake(input); return; }
             Motion.bounce(sendBtn);
@@ -315,7 +315,7 @@ public final class GlobalChatDialog {
 
         gifBtn.setOnClickListener(v -> {
             String token = CsAccount.token();
-            if (token == null) { Toast.makeText(activity, "Sign in to CS Friends first", Toast.LENGTH_SHORT).show(); return; }
+            if (token == null) { Toast.makeText(activity, "Sign in to Masterix Friends first", Toast.LENGTH_SHORT).show(); return; }
             GifPickerDialog.show(activity, gif -> {
                 if (sending[0]) return;
                 sending[0] = true;

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    CS Launcher Plus home shell: a left rail (logo + the navigation dock, top to bottom) and,
-    to its right, the top bar (brand, CS Friends bell, account, partners, help, settings) over
+    Masterix Plus home shell: a left rail (logo + the navigation dock, top to bottom) and,
+    to its right, the top bar (brand, Masterix Friends bell, account, partners, help, settings) over
     the content area. The rail is the same on every phone; the dock scrolls when short.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -263,7 +263,7 @@
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
-        <!-- CS Friends notifications (invites, requests, messages). The badge shows unread count -->
+        <!-- Masterix Friends notifications (invites, requests, messages). The badge shows unread count -->
         <FrameLayout
             android:id="@+id/friends_bell"
             android:layout_width="38dp"

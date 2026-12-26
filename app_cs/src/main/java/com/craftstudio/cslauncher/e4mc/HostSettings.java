@@ -83,7 +83,7 @@ public final class HostSettings {
         switch (mode) {
             case ICON_PROFILE: return "Profile icon";
             case ICON_CUSTOM: return "Custom (" + CUSTOM_ICON + ")";
-            default: return "CS Launcher";
+            default: return "Masterix";
         }
     }
 

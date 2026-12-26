@@ -125,7 +125,7 @@ public final class UpdateDownloader {
         c.setInstanceFollowRedirects(true);
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);
-        c.setRequestProperty("User-Agent", "CSLauncherPlus-Updater");
+        c.setRequestProperty("User-Agent", "MasterixPlus-Updater");
         c.setRequestProperty("Accept", "application/octet-stream");
         try {
             int status = c.getResponseCode();

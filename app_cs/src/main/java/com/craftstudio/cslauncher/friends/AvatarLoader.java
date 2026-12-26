@@ -178,7 +178,7 @@ public final class AvatarLoader {
             conn.setConnectTimeout(2500);
             conn.setReadTimeout(3500);
             conn.setInstanceFollowRedirects(true);
-            conn.setRequestProperty("User-Agent", "CSLauncherPlus/1.7");
+            conn.setRequestProperty("User-Agent", "MasterixPlus/2.7");
             int code = conn.getResponseCode();
             if (code < 200 || code >= 300) return null;
             try (InputStream in = conn.getInputStream();

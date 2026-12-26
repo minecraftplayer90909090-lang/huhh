@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- CS Friends panel (launcher page and in-game popup share it). Sections are built by FriendsPanel. -->
+<!-- Masterix Friends panel (launcher page and in-game popup share it). Sections are built by FriendsPanel. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/fp_root"
     android:layout_width="match_parent"

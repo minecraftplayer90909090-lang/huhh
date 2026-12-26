@@ -310,7 +310,7 @@ public final class PremiumProfileLookup {
         connection.setConnectTimeout(TIMEOUT);
         connection.setReadTimeout(TIMEOUT);
         connection.setInstanceFollowRedirects(true);
-        connection.setRequestProperty("User-Agent", "CSLauncherPlus/1.0 (Android)");
+            connection.setRequestProperty("User-Agent", "MasterixPlus/2.7 (Android)");
         connection.setRequestProperty("Accept", "application/json, image/png, */*");
         try {
             Http response = new Http();

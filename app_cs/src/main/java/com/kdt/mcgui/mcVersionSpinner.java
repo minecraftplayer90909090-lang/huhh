@@ -202,7 +202,7 @@ public class mcVersionSpinner extends ExtendedTextView {
         if (extra.id == VERSION_SPINNER_PROFILE_CREATE) showCreateChooser();
     }
 
-    /** Create New Instance: Normal / CS Client / Modpack chooser popup */
+    /** Create New Instance: Normal / Masterix Client / Modpack chooser popup */
     private void showCreateChooser() {
         if (!(getContext() instanceof FragmentActivity)) return;
         final FragmentActivity activity = (FragmentActivity) getContext();
