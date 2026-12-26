@@ -346,7 +346,7 @@ public class GameRunner {
         javaArgList.add("-Dorg.lwjgl.system.SharedLibraryExtractPath="+lwjglExtractDir.getAbsolutePath());
 
         addAuthlibInjectorArgs(javaArgList, account);
-        addHostAgentArgs(javaArgList);
+        addHostAgentArgs(javaArgList);`r`n        addE4mcAgentArgs(javaArgList);
 
         mergeMoJsonArgs(javaArgList, getMoJsonJvmArgs(versionId));
 
@@ -451,6 +451,15 @@ public class GameRunner {
         javaArgList.add("-D" + com.craftstudio.cslauncher.e4mc.HostSettings.JAVA_PROPERTY + "=" + com.craftstudio.cslauncher.e4mc.HostSettings.JAVA_MAX_PLAYERS);
     }
 
+    /** Lets e4mc (Netty-Quiche) load the Android native published by the LAN mod. */
+    private static void addE4mcAgentArgs(List<String> javaArgList) {
+        File agent = new File(Tools.DIR_DATA, "e4mc-agent/MasterixE4mcAgent.jar");
+        if (agent.isFile()) {
+            javaArgList.add("-javaagent:" + agent.getAbsolutePath());
+        } else {
+            Log.w("GameRunner", "e4mc-agent jar missing, e4mc may not work");
+        }
+    }
     private static void addAuthlibInjectorArgs(List<String> javaArgList, Account account) {
         // Local accounts, and Ely.by / custom-server accounts with a cape picked in the launcher, go
         // through the CS skin server (it proxies the real server and adds the cape).
