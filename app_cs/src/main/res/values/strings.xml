@@ -22,6 +22,7 @@
     <string name="perf_profile_performance">Performance</string>
     <string name="perf_profile_battery">Battery saver</string>
     <string name="perf_profile_off">Off</string>
+    <string name="import_control_label">Import controls</string>
     <!-- App name part -->
     <string name="app_short_name">Masterix Plus</string>
     <!-- Branding: Masterix Launcher 1.7 by AbhayTheMaster -->
