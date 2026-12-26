@@ -23,6 +23,22 @@
     <string name="perf_profile_battery">Battery saver</string>
     <string name="perf_profile_off">Off</string>
     <string name="import_control_label">Import controls</string>
+    <string name="home_nav_profile_files">Profile files</string>
+    <string name="home_nav_skins">Skins</string>
+    <string name="home_nav_playtime">Play Time</string>
+    <string name="partners_title">Official Partners</string>
+    <string name="customctrl_addbutton_fps">Add FPS counter</string>
+    <string name="ctrl_preset_menu_row">Control presets</string>
+    <string name="gc_eyebrow">GAME STOPPED</string>
+    <string name="gc_title_crash">Minecraft Crashed</string>
+    <string name="gc_subtitle_analyzing">Analyzing the game logs…</string>
+    <string name="gc_dx_eyebrow">WHAT WE FOUND</string>
+    <string name="gc_af_eyebrow">AUTO FIX</string>
+    <string name="gc_af_plan_title">What Auto Fix will change</string>
+    <string name="gc_af_btn_fix">AUTO FIX</string>
+    <string name="gc_af_btn_retry">RETRY LAUNCH</string>
+    <string name="gc_af_btn_report">VIEW CRASH REPORT</string>
+    <string name="gc_af_btn_details">VIEW DETAILS</string>
     <!-- App name part -->
     <string name="app_short_name">Masterix Plus</string>
     <!-- Branding: Masterix Launcher 1.7 by AbhayTheMaster -->
